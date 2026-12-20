@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Pocket Arcade</title>
+<style>
+  /* Change these colors to give your arcade a new theme. */
+  :root { --ink:#201937; --paper:#fff9e9; --purple:#7145dc; --yellow:#ffdb51; }
+  * { box-sizing:border-box }
+  body {
+    margin:0; color:var(--ink); font:17px/1.45 system-ui,sans-serif;
+    background-color:var(--paper);
+    background-image:linear-gradient(#5439980c 1px,transparent 1px),linear-gradient(90deg,#5439980c 1px,transparent 1px);
+    background-size:28px 28px;
+  }
+  main { width:min(1030px,90%); margin:clamp(24px,6vh,76px) auto 32px }
+  header { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:28px }
+  h1,h2,p { margin:0 }
+  h1,h2 { font-weight:950; letter-spacing:-.06em; line-height:1.05 }
+  h1 { font-size:clamp(41px,7.2vw,84px) }
+  h1 span { color:var(--purple) }
+  h2 { font-size:clamp(30px,3vw,39px) }
+  header p { margin-top:10px }
+  button,a,article { border:3px solid var(--ink); box-shadow:5px 5px var(--ink) }
+  button,a { display:flex; align-items:center; gap:12px; color:inherit; font:800 17px system-ui; cursor:pointer; border-radius:14px; padding:14px 18px }
+  button { background:var(--yellow); transform:rotate(2deg) }
+  .shelf { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px }
+  article { min-width:0; border-radius:24px; background:#fffefa; overflow:hidden }
+  .art { width:100%; display:block; border-bottom:3px solid var(--ink) }
+  .details { padding:clamp(18px,2.3vw,28px) }
+  .details p { font-size:16px; color:#514b60; margin:9px 0 20px; min-height:2.9em }
+  a { text-decoration:none; justify-content:space-between; background:#e1d6ff; box-shadow:3px 3px var(--ink); margin-top:13px; border-width:2px }
+  a+a { background:#e5f2ff }
+  article+article a { background:#b4f4e8 }
+  article+article a+a { background:#ffd4bd }
+  b { display:inline-flex; align-items:center; gap:8px; font-size:15px }
+  b::after { content:""; border-left:11px solid; border-block:7px solid transparent }
+  :is(a,button):hover { transform:translate(-2px,-2px); box-shadow:6px 6px var(--ink) }
+  :is(a,button):active { transform:translate(2px,2px); box-shadow:none }
+  :focus-visible { outline:4px solid #1648d0; outline-offset:4px }
+  footer { text-align:center; margin-top:30px; font-size:15px }
+  @media(max-width:760px) {
+    .shelf { grid-template-columns:1fr }
+    main { max-width:510px }
+    header { justify-content:center; text-align:center }
+    button { transform:none; padding:11px 18px }
+    .details p { min-height:0 }
+  }
+  @media(max-width:380px) { a { padding:13px 10px; font-size:16px } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Pixel <span>Pocket</span></h1>
+      <p>Pick a game. Try both versions. Which one wins?</p>
+    </div>
+    <button type="button" id="random">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 5h3q2 0 4 3m6 8q2 3 4 3h3m-3-3 3 3-3 3M2 19h3C10 19 13 5 18 5h4m-3-3 3 3-3 3"/>
+      </svg>
+      Surprise me!
+    </button>
+  </header>
+
+  <section class="shelf" aria-label="Game collection">
+    <article>
+      <!-- Artwork is stored in this file, so there are no images to download. -->
+      <svg class="art" viewBox="0 0 480 196" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#4833b5"/><stop offset="1" stop-color="#d897ff"/></linearGradient>
+          <g id="gem" stroke="#38205a" stroke-width="3" stroke-linejoin="round">
+            <path fill="#ffae23" d="M0-25 17 0 0 25-17 0Z"/>
+            <path fill="#fff092" stroke="none" d="M0-21 14 0H-14Z"/>
+            <path fill="#fffdf0" stroke="none" d="M0-21V0H-14Z"/>
+          </g>
+          <path id="spark" fill="#fffacc" d="M0-11 3-3 11 0 3 3 0 11-3 3-11 0-3-3Z"/>
+        </defs>
+        <rect width="480" height="196" fill="url(#sky)"/>
+        <circle cx="399" cy="94" r="75" fill="#f8adff" opacity=".45"/>
+        <circle cx="399" cy="94" r="59" fill="#ffdaac"/>
+        <path fill="#7652c7" d="M0 101h25V86h36v18h32v25h47V95h40v36h108v-24h33v23h43v-18h31V83h35V65h50v131H0Z"/>
+        <path fill="#362074" d="M0 140h54v17h81v-16h43v28h120v-19h75v-15h35v-17h72v78H0Z"/>
+        <path stroke="#5cebf1" stroke-width="6" d="M0 140h54m81 1h43m195-6h35v-17h72"/>
+        <use href="#spark" x="37" y="46"/><use href="#spark" x="142" y="30"/><use href="#spark" x="431" y="26"/>
+        <use href="#gem" x="78" y="80"/><use href="#gem" x="340" y="64"/><use href="#gem" x="393" y="97"/>
+        <ellipse cx="224" cy="181" rx="63" ry="7" fill="#1a144c"/>
+        <g transform="translate(220 94) rotate(-10)" stroke="#20163f" stroke-width="5" stroke-linejoin="round">
+          <path stroke="#ffdd69" stroke-width="8" d="M-62 11h-43m35 18h-62m72 17h-26"/>
+          <path fill="#9580e8" d="M-23 32-52 46-47 64-12 57 0 39 19 62 48 61 43 44 23 31Z"/>
+          <rect x="-33" y="1" width="66" height="49" rx="15" fill="#fcfaff"/>
+          <rect x="-51" y="7" width="24" height="32" rx="10" fill="#bdb4ff"/>
+          <rect x="27" y="10" width="33" height="22" rx="10" fill="#bdb4ff"/>
+          <path d="M0-41v-22"/><circle cy="-65" r="7" fill="#ffcd48"/>
+          <rect x="-45" y="-46" width="97" height="63" rx="21" fill="#f7f5ff"/>
+          <rect x="-29" y="-33" width="73" height="37" rx="13" fill="#231a49"/>
+          <path stroke="#61fff7" stroke-width="8" stroke-linecap="round" d="M-4-20v11m24-11v11"/>
+          <path fill="#ffc744" stroke-width="3" d="M0 22 9 30 0 39-9 30Z"/>
+        </g>
+      </svg>
+      <div class="details">
+        <h2>Core Rush</h2>
+        <p>Collect crystals and race back to base before the drones catch you.</p>
+        <!-- To add a version, copy one link, then change the filename and label. -->
+        <a href="Mr_Li_GPT_V1.html">GPT <b>Play</b></a>
+        <a href="Mr_Li_Qwen4_core-rush.html">Qwen4 <b>Play</b></a>
+      </div>
+    </article>
+
+    <article>
+      <svg class="art" viewBox="0 0 480 196" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M0 24V0H24" stroke="#40367d" stroke-width="1.5" fill="none"/>
+          </pattern>
+          <path id="blue" d="M-10 144H72V48H192V96H120V168H264V120"/>
+          <path id="red" d="M490 48H408V144H336V72H288V24H240V72"/>
+        </defs>
+        <rect width="480" height="196" fill="#1b1649"/>
+        <rect width="480" height="196" fill="url(#grid)"/>
+        <g fill="none" stroke-linejoin="round">
+          <use href="#blue" stroke="#05bffc" stroke-width="22" opacity=".23"/>
+          <use href="#red" stroke="#ff6737" stroke-width="22" opacity=".25"/>
+          <use href="#blue" stroke="#19e4ff" stroke-width="10"/>
+          <use href="#red" stroke="#ff6940" stroke-width="10"/>
+          <use href="#blue" stroke="#c9ffff" stroke-width="3"/>
+          <use href="#red" stroke="#ffdab4" stroke-width="3"/>
+        </g>
+        <g stroke-linejoin="round" stroke-width="4">
+          <path fill="#35edff" stroke="#c9ffff" d="M264 97l14 29-14-5-14 5Z"/>
+          <path fill="#ff764e" stroke="#ffe8bd" d="M240 95l14-29-14 5-14-5Z"/>
+        </g>
+        <path fill="#ffe797" d="M36 29l3 9 9 3-9 3-3 9-3-9-9-3 9-3ZM436 131l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
+      </svg>
+      <div class="details">
+        <h2>Neon Territory</h2>
+        <p>Claim the grid, cut off your rival and keep your neon trail alive.</p>
+        <!-- Match every capital letter, period and underscore in the filename. -->
+        <a href="Mr_LI_Antigravity_neon-territory.html">Antigravity <b>Play</b></a>
+        <a href="Mr.Li_Claude_neon-territory.html">Claude <b>Play</b></a>
+      </div>
+    </article>
+  </section>
+  <footer>Use your browser’s Back button to return to the arcade.</footer>
+</main>
+
+<script>
+  // New game links are included automatically.
+  document.getElementById("random").onclick = function () {
+    const games = document.querySelectorAll(".shelf a");
+    const choice = Math.floor(Math.random() * games.length);
+    games[choice].click();
+  };
+</script>
+</body>
+</html>
